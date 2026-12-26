@@ -30,6 +30,13 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      - name: The built site's pages run without throwing
+        # Drives what Jekyll just built in _site, in a real browser, and fails the deploy when a
+        # page throws, rejects a promise it never handles, logs an error or answers 4xx/5xx. The
+        # site is built here and nowhere else - this repository's own machine has no ruby - so the
+        # check runs on the build the deploy would publish. The binary is pinned in
+        # tools/bombadil_check.mjs. Added 2026-12-26.
+        run: node tools/bombadil_check.mjs
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -47,6 +54,6 @@ jobs:
     # Every commit a push carries is authored and committed by somebody this
     # repository records, and the guard files it carries are patuh's copies.
     # The check itself lives in cetakan so it can be fixed in one place.
-    uses: irvan-putra/cetakan/.github/workflows/identity-guard.yml@8fe55c9688972d191284bbfa159928b725fd6a47
+    uses: irvan-putra/cetakan/.github/workflows/identity-guard.yml@6d67a9dd53c0d52719b4f0f6ca208b0773a964cb
     with:
       before: ${{ github.event.before }}
